@@ -90,6 +90,14 @@ Un marché efficace. Notre modèle, nourri de données publiques (Elo, forme, cl
 
 Point remarquable : enrichir le modèle de 6 à 12 variables a nettement amélioré la log-loss, mais n'a quasiment pas changé le ROI du pari. Améliorer la prédiction ne rend pas rentable tant qu'on reste sous le seuil imposé par la marge. C'est la leçon centrale du projet.
 
+Rapprochement avec la littérature
+
+Cette conclusion rejoint celle des travaux académiques sur la prédiction de tennis. La recherche établit que l'essentiel de l'information prédictive est déjà incorporé dans les cotes des bookmakers, et qu'ajouter des données spécifiques aux joueurs ou aux matchs n'améliore pas significativement la rentabilité ; les rendements des stratégies de paris fondées sur un modèle sont le plus souvent négatifs à long terme (Kovalchik et coll., Journal of Sports Analytics). Plusieurs modèles de la littérature atteignent, comme ici, une qualité de prédiction proche mais inférieure à celle du bookmaker, avec une forte corrélation entre les deux.
+
+Les rares approches rentables le sont avec des ROI faibles (de l'ordre de 3–4 %) et sur des segments de marché particuliers plutôt que sur l'ensemble des matchs — par exemple en ciblant des configurations de style de jeu que le marché valorise mal. Cela conforte les pistes ci-dessous : la voie vers la rentabilité passe par une inefficience locale du marché, non par un modèle globalement meilleur.
+
+Ce projet reproduit donc, à son échelle et sur données récentes, un résultat connu de l'économie des marchés de paris : le marché du tennis ATP est largement efficient.
+
 Pistes pour aller plus loin
 Marchés moins efficaces : les petits tournois (Challengers, ITF) sont moins surveillés par les bookmakers ; leurs cotes y sont moins parfaites. C'est là que les parieurs professionnels trouvent de la valeur. (Nécessite des données supplémentaires.)
 Information exogène : pour dépasser le bookmaker, il faut une information qu'il n'a pas ou exploite mal (données physiques, météo, blessures, etc.).
