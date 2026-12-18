@@ -1,5 +1,3 @@
-# tennis_predictor
-
 Prédiction de matchs de tennis ATP & test d'une stratégie de paris
 
 Projet personnel de data science, mené pour monter en compétence sur un pipeline complet : de la donnée brute jusqu'à l'évaluation d'une stratégie de paris, en comprenant chaque étape plutôt qu'en empilant des outils.
@@ -57,21 +55,21 @@ Résultats (test sur 2026, entraînement sur 2023–2025)
 Performance de prédiction (log-loss, plus bas = mieux)
 Modèle	Log-loss
 Référence 50/50 (ignorance)	0,693
-Régression logistique	~0,633
-Gradient boosting (12 variables)	~0,621
-Bookmaker	~0,577
+Gradient boosting, 6 variables de base	0,6313
+Gradient boosting, 12 variables	0,6207
+Bookmaker	0,5767
 
-Le modèle parcourt plus de la moitié du chemin entre le hasard et le bookmaker. Les variables les plus utiles sont la qualité au service, le classement ATP et les points ATP — soit trois des quatre variables ajoutées par rapport au modèle de base, ce qui confirme leur apport.
+Le modèle parcourt ainsi plus de la moitié du chemin entre le hasard (0,693) et le bookmaker (0,577). L'enrichissement de 6 à 12 variables fait gagner 0,0106 de log-loss. Les variables les plus utiles sont la qualité au service (importance 290), le classement ATP (280) et les points ATP (267) — soit trois des variables ajoutées par rapport au modèle de base, ce qui confirme leur apport.
 
 Calibration
 
-Le modèle est aussi bien calibré que le bookmaker (erreur de calibration ECE ≈ 0,018 contre ≈ 0,019). Autrement dit, ses probabilités sont honnêtes : ce n'est pas un modèle défaillant.
+Le modèle est aussi bien calibré que le bookmaker : son erreur de calibration est même légèrement plus faible (ECE de 0,018 contre 0,019 pour le bookmaker). Autrement dit, ses probabilités sont honnêtes — ce n'est pas un modèle défaillant.
 
-Backtest de paris
-Seuil de valeur	ROI
-p·C > 1,00	≈ −15 %
-p·C > 1,10	≈ −19 %
-p·C > 1,30	≈ −26 %
+Backtest de paris (modèle à 12 variables)
+Seuil de valeur	Paris pris	ROI
+p·C > 1,00	12 471	−14,5 %
+p·C > 1,10	8 295	−18,5 %
+p·C > 1,30	4 270	−27,5 %
 
 La stratégie perd à tous les seuils, et perd davantage quand on devient plus sélectif — parce que les plus gros écarts entre notre modèle et la cote sont nos propres erreurs, pas des failles du bookmaker.
 
